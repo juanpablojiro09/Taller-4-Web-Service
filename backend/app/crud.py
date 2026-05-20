@@ -140,7 +140,10 @@ def course_distribution(db: Session) -> list[dict[str, float | int | str]]:
         )
         .select_from(models.Curso)
         .join(models.Inscripcion, models.Inscripcion.curso_id == models.Curso.id, isouter=True)
-        .group_by(models.Curso.id)
+        .group_by(
+            models.Curso.id,
+            models.Curso.nombre,
+        )
         .order_by(models.Curso.nombre)
     )
     rows = db.execute(stmt).all()
